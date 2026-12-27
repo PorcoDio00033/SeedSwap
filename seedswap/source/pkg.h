@@ -71,6 +71,7 @@ void pkg_close(Pkg *p);
 const char *pkg_kind_name(int kind);
 void pkg_describe(const Pkg *p, char *out, size_t n);
 const PkgMeta *pkg_meta(const Pkg *p, int type, int nth);
+bool pkg_patch_version(const Pkg *p, uint64_t app_title_id, uint32_t *version);
 int pkg_content_entry(const Pkg *p, const PkgContent *c);
 const PkgContent *pkg_meta_content(const PkgMeta *m, int type, int index);
 
@@ -127,7 +128,14 @@ typedef struct {
     int base_entry, patch_entry;
 } PkgProgram;
 
-int pkg_programs(Pkg *base, Pkg *update, PkgProgram *out, int max);
+typedef struct {
+    uint64_t title_id;
+    uint32_t version;
+    int programs;
+} PkgAppInfo;
+
+int pkg_apps(const Pkg *p, PkgAppInfo *out, int max);
+int pkg_programs(Pkg *base, Pkg *update, int app_idx, PkgProgram *out, int max);
 
 typedef struct {
     char name[128], publisher[96], display_version[32];
@@ -142,6 +150,6 @@ typedef struct {
     bool logo_manual;
 } PkgControl;
 
-bool pkg_control(Pkg *base, Pkg *update, int index, PkgControl *out);
+bool pkg_control(Pkg *base, Pkg *update, int app_idx, int index, PkgControl *out);
 bool pkg_control_from_nacp(const uint8_t *nacp, size_t nacp_len, PkgControl *out);
 void pkg_control_free(PkgControl *c);

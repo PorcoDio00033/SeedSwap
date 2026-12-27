@@ -23,6 +23,7 @@ typedef struct {
 typedef struct {
     char base_path[320], update_path[320];
     char base_file[128];
+    int app_idx;
     uint64_t app_id;
     uint32_t base_version, update_version;
     bool has_update;
@@ -50,8 +51,16 @@ typedef struct {
 
 typedef struct NupStream NupStream;
 
-bool convert_plan(const Library *L, const char *base_path, const char *update_path, const char *keys_path,
+bool convert_plan(const Library *L, const char *base_path, const char *update_path, const char *keys_path, int app_idx,
                   ConvertPlan *plan, char *err, size_t errn);
+/* True when the most recent dumps_open() failed only because the update
+   holds no patch for the selected application (so a base-only retry is
+   safe); false for every other failure. */
+bool convert_update_mismatch(void);
+/* True when the most recent dumps_open() failed only because the update
+   dump could not be opened or read (so a base-only retry is safe);
+   false for every other failure. */
+bool convert_update_unreadable(void);
 bool convert_plan_stream(const Library *L, NupStream *stream, ConvertPlan *plan, char *err, size_t errn);
 const char *convert_blocker(const Library *L, const ConvertPlan *plan, int program, bool allow_older);
 bool convert_run(Library *L, const ConvertPlan *plan, int program, bool allow_older, const char *keys_path, ProgressFn cb,
