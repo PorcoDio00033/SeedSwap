@@ -5,7 +5,7 @@ endif
 TARGET := seedswap
 VERSION := 1.13.0
 ADD_TO_HOME := 1
-EDITION_HOSTS := 0
+EDITION_HOSTS := 1
 BUILD := build
 PREFIX := $(DEVKITPRO)/devkitA64/bin/aarch64-none-elf-
 include $(DEVKITPRO)/libounce/switch2_cpu.mk
